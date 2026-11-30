@@ -7,14 +7,13 @@ export default defineType({
   name: 'mapEmbed',
   title: 'Map embed',
   type: 'object',
-  description: 'Restricted to a Google Maps / Google My Maps embed URL — no arbitrary embed code.',
   fields: [
     defineField({
       name: 'embedUrl',
       title: 'Google Maps embed URL',
       type: 'url',
       description:
-        'Paste the URL from Google Maps/My Maps’ "Embed on my site" option (must start with https://www.google.com/maps/).',
+        'In the Google Maps or Google My Maps settings, choose “Embed map” or “Embed on my site”. Copy only the URL inside src="…". Paste the embed URL only, without the iframe code or quotation marks. It must start with https://www.google.com/maps/.',
       validation: (rule) =>
         rule
           .required()
