@@ -13,14 +13,18 @@ export default defineType({
       title: 'Google Maps embed URL',
       type: 'url',
       description:
-        'In the Google Maps or Google My Maps settings, choose “Embed map” or “Embed on my site”. Copy only the URL inside src="…". Paste the embed URL only, without the iframe code or quotation marks. It must start with https://www.google.com/maps/.',
+        'In Google Maps settings, choose “Embed map” (called “Embed on my site” in Google My Maps). Copy and paste only the URL inside src="…", without the iframe code or quotation marks. The URL must contain the word embed in its path for it to display properly on the site, for example https://www.google.com/maps/d/embed?mid=YOUR_MAP_ID.',
       validation: (rule) =>
         rule
           .required()
           .uri({allowRelative: false, scheme: ['https']})
           .custom((value) => {
-            if (typeof value === 'string' && !value.startsWith('https://www.google.com/maps/')) {
-              return 'Must be a Google Maps embed URL (https://www.google.com/maps/...).'
+            if (typeof value !== 'string') return true
+            if (!value.startsWith('https://www.google.com/maps/')) {
+              return 'The URL must start with https://www.google.com/maps/.'
+            }
+            if (!value.split(/[?#]/, 1)[0].split('/').includes('embed')) {
+              return 'The URL must contain the word embed in its path. Copy the URL from “Embed map”.'
             }
             return true
           }),

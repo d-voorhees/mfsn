@@ -88,6 +88,25 @@ export default defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'columnLayout',
+      title: 'Desktop column widths',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'Equal widths', value: 'equal'},
+          {title: 'One-third text, two-thirds image', value: 'wideImage'},
+        ],
+      },
+      initialValue: 'equal',
+      hidden: ({parent}) => (parent as Parent)?.mediaPosition === 'none',
+    }),
+    defineField({
+      name: 'enlargeImage',
+      title: 'Enlarge image on click',
+      type: 'boolean',
+      hidden: ({parent}) => (parent as Parent)?.mediaPosition === 'none',
+    }),
+    defineField({
       name: 'linkList',
       title: 'Link list',
       type: 'array',

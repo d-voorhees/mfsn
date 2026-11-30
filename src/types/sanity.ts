@@ -147,6 +147,8 @@ export interface TextImageSectionBlock {
   image?: SanityImage
   imageStyle: 'natural' | 'cover' | 'rounded' | 'logo'
   mediaPosition: 'left' | 'right' | 'none'
+  columnLayout?: 'equal' | 'wideImage'
+  enlargeImage?: boolean
   linkList?: LinkData[]
   actions?: ActionData[]
   callout?: TextImageCallout
