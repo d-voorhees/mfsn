@@ -92,9 +92,10 @@ export default defineType({
       title: 'Desktop column widths',
       type: 'string',
       options: {
+        layout: 'radio',
         list: [
-          {title: 'Equal widths', value: 'equal'},
-          {title: 'One-third text, two-thirds image', value: 'wideImage'},
+          {title: 'Half and half', value: 'equal'},
+          {title: 'One-third text, two-thirds photo', value: 'wideImage'},
         ],
       },
       initialValue: 'equal',
