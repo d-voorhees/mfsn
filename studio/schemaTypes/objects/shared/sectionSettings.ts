@@ -1,7 +1,6 @@
 import {defineField, defineType} from 'sanity'
 
-// TextImageSection never reads width/alignment, so those two are hidden
-// when the settings belong to one.
+// TextImageSection does not read horizontal text alignment.
 const isTextImageSection = ({document, path}: {document?: any; path: any[]}) => {
   const key = path.find((seg) => typeof seg === 'object' && seg && '_key' in seg)?._key
   return document?.pageBuilder?.find((b: {_key: string}) => b._key === key)?._type === 'textImageSection'
@@ -44,7 +43,6 @@ export default defineType({
         ],
       },
       initialValue: 'standard',
-      hidden: isTextImageSection,
     }),
     defineField({
       name: 'alignment',

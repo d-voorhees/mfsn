@@ -3,7 +3,7 @@ import { urlFor } from '../../lib/sanity';
 import { renderPortableText } from '../../lib/portableText';
 import { resolveHref, isExternal } from '../../lib/link';
 import { buttonClass } from '../../lib/buttonStyle';
-import { backgroundStyle, paddingClass } from '../../lib/sectionSettings';
+import { backgroundStyle, paddingClass, NARROW_COLUMN_CLASS } from '../../lib/sectionSettings';
 import type { TextImageSectionBlock } from '../../types/sanity';
 
 interface Props {
@@ -12,6 +12,7 @@ interface Props {
 
 const { block } = Astro.props;
 const settings = block.settings ?? {};
+const isNarrow = settings.width === 'narrow';
 const listOptionsEnabled = block.addList !== false;
 const bodyHtml = renderPortableText(block.body, { listClass: listOptionsEnabled && block.listStyle === 'checklist' ? 'resources-list' : undefined });
 const imageFirst = block.mediaPosition === 'left';
@@ -43,8 +44,10 @@ const calloutFirst = callout?.position === 'left';
   style={backgroundStyle(settings)}
 >
   <div class="container">
+    <div class={isNarrow ? 'row' : undefined}>
+      <div class={isNarrow ? NARROW_COLUMN_CLASS : undefined}>
     {block.mediaPosition === 'none' && callout ? (
-      <div class={`row g-5 align-items-stretch${calloutFirst ? '' : ' flex-row-reverse'}`}>
+      <div class={`row gx-4 gy-5 gx-lg-5 align-items-stretch${calloutFirst ? '' : ' flex-row-reverse'}`}>
         <div class="col-md-5">
           {callout.style === 'pink' ? (
             <div class="resource-callout pillar-card">
@@ -88,18 +91,18 @@ const calloutFirst = callout?.position === 'left';
         </div>
       </div>
     ) : (
-      <div class={`row align-items-center g-5${imageFirst ? '' : ' flex-row-reverse'}`}>
+      <div class={`row align-items-center gx-4 gy-5 gx-lg-5${imageFirst ? '' : ' flex-row-reverse'}`}>
         {imageUrl && block.image && (
           <div class={wideImage ? 'col-lg-8' : 'col-lg-6'}>
             {block.enlargeImage ? (
               <>
                 <button type="button" class="image-preview" data-image-dialog={imageDialogId} aria-haspopup="dialog" aria-label={`Enlarge image: ${block.image.alt || block.heading}`}>
                   <img src={imageUrl} alt={block.image.alt} class={IMAGE_CLASS[block.imageStyle]} />
-                  <span class="image-preview-label" aria-hidden="true">Enlarge image</span>
+                  <span class="image-preview-icon" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
                 </button>
                 <dialog id={imageDialogId} class="image-dialog" aria-label={`Enlarged image: ${block.image.alt || block.heading}`}>
                   <form method="dialog">
-                    <button type="submit" autofocus>Close</button>
+                    <button type="submit" class="btn-close" aria-label="Close enlarged image" autofocus></button>
                   </form>
                   <img src={imageUrl} alt={block.image.alt} loading="lazy" />
                 </dialog>
@@ -168,6 +171,8 @@ const calloutFirst = callout?.position === 'left';
         </div>
       </div>
     )}
+      </div>
+    </div>
   </div>
 </section>
 
@@ -183,7 +188,6 @@ const calloutFirst = callout?.position === 'left';
 
 <style>
   .image-preview {
-    position: relative;
     display: block;
     width: 100%;
     padding: 0;
@@ -192,14 +196,16 @@ const calloutFirst = callout?.position === 'left';
     cursor: zoom-in;
   }
 
-  .image-preview-label {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    padding: 0.35rem 0.65rem;
+  .image-preview-icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin: 0.375rem 0 0 auto;
+    border: 1px solid currentColor;
     border-radius: 0.25rem;
-    background: #fff;
     color: #222;
+    font-size: 0.875rem;
   }
 
   .image-dialog {
