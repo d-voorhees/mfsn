@@ -48,6 +48,13 @@ h2 {
   margin-bottom: 1.25rem;
 }
 
+@media (min-width: 992px) {
+  h2 {
+    /* Keep desktop h2s consistent with sections that have their own heading styles. */
+    font-size: 1.75rem !important;
+  }
+}
+
 /* ================= Navbar ================= */
 .navbar-custom {
   position: absolute;
