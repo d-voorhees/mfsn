@@ -202,10 +202,14 @@ const calloutFirst = callout?.position === 'left';
     width: 2rem;
     height: 2rem;
     margin: 0.375rem 0 0 auto;
-    border: 1px solid currentColor;
-    border-radius: 0.25rem;
     color: #222;
     font-size: 0.875rem;
+  }
+
+  .image-preview:focus,
+  .image-dialog .btn-close:focus {
+    outline: none;
+    box-shadow: none;
   }
 
   .image-dialog {
