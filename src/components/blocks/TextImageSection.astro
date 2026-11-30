@@ -12,10 +12,12 @@ interface Props {
 
 const { block } = Astro.props;
 const settings = block.settings ?? {};
-const bodyHtml = renderPortableText(block.body, { listClass: block.listStyle === 'checklist' ? 'resources-list' : undefined });
+const listOptionsEnabled = block.addList !== false;
+const bodyHtml = renderPortableText(block.body, { listClass: listOptionsEnabled && block.listStyle === 'checklist' ? 'resources-list' : undefined });
 const imageFirst = block.mediaPosition === 'left';
 const wideImage = block.columnLayout === 'wideImage';
 const imageUrl = block.mediaPosition !== 'none' && block.image ? urlFor(block.image).url() : undefined;
+const textColumnClass = block.mediaPosition === 'none' ? 'col-12' : wideImage ? 'col-lg-4' : 'col-lg-6';
 const imageDialogId = `image-dialog-${block._key}`;
 const isSpotlight = block.proseStyle === 'spotlight';
 
@@ -107,7 +109,7 @@ const calloutFirst = callout?.position === 'left';
             )}
           </div>
         )}
-        <div class={block.mediaPosition === 'none' ? 'col-12' : wideImage ? 'col-lg-4' : 'col-lg-6'}>
+        <div class:list={[textColumnClass, {'align-self-lg-start': imageUrl && block.verticalTextAlignment === 'top'}]}>
           {isSpotlight ? (
             <div class="navigator-spotlight no-border">
               {block.eyebrow && <div class="section-eyelash">{block.eyebrow}</div>}
@@ -134,7 +136,7 @@ const calloutFirst = callout?.position === 'left';
             <>
               <h2>{block.heading}</h2>
               <Fragment set:html={bodyHtml} />
-              {block.linkList && block.linkList.length > 0 && (
+              {listOptionsEnabled && block.linkList && block.linkList.length > 0 && (
                 <div class="year-links">
                   {block.linkList.map((link) => (
                     <a

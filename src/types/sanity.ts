@@ -140,6 +140,7 @@ export interface TextImageSectionBlock {
   eyebrow?: string
   heading: string
   proseStyle: 'default' | 'spotlight'
+  addList?: boolean
   // 'checklist' applies the custom checkmark-bullet list treatment
   // (.resources-list) instead of a browser-default bulleted list.
   listStyle?: 'default' | 'checklist'
@@ -148,6 +149,7 @@ export interface TextImageSectionBlock {
   imageStyle: 'natural' | 'cover' | 'rounded' | 'logo'
   mediaPosition: 'left' | 'right' | 'none'
   columnLayout?: 'equal' | 'wideImage'
+  verticalTextAlignment?: 'top' | 'center'
   enlargeImage?: boolean
   linkList?: LinkData[]
   actions?: ActionData[]
