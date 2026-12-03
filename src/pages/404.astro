@@ -1,20 +1,143 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteSettings } from '../lib/queries';
+import { urlFor } from '../lib/sanity';
+
+const siteSettings = await getSiteSettings();
+const configuredImage = siteSettings.notFoundHeroImage;
+const heroImage = configuredImage?.asset?._ref ? configuredImage : undefined;
+const image = heroImage ?? 'image-cb626775eb6af47a377201b9729383dbf072547e-858x859-jpg';
+const imageUrl = (width: number) =>
+  urlFor(image).width(width).auto('format').url();
+const imageAlt = heroImage
+  ? heroImage.alt ?? ''
+  : 'Fresh produce at a Manatee County food distribution';
 ---
 
-<BaseLayout title="Page Not Found" seo={{ metaTitle: 'Page Not Found | Manatee Food Security Network', metaDescription: 'This page could not be found. Return to the Manatee Food Security Network homepage or find free food and food assistance in Manatee County today.', noIndex: true }}>
-  <section class="hero">
-    <div class="hero-title-box">
-      <h1>Page Not Found</h1>
-    </div>
-  </section>
-  <section class="intro-section">
-    <div class="container text-center">
-      <p>
-        The page you're looking for doesn't exist or may have moved. Try
-        <a href="/">the homepage</a>, <a href="/search/">search</a>, or
-        <a href="/find-food-now/">Find Food Now</a> if you're looking for food assistance today.
-      </p>
+<BaseLayout title="Page Not Found" bodyClass="page-not-found" siteSettings={siteSettings} seo={{ metaTitle: 'Page Not Found | Manatee Food Security Network', metaDescription: 'This page could not be found. Return to the Manatee Food Security Network homepage or find free food and food assistance in Manatee County today.', noIndex: true }}>
+  <section class="missing-page" aria-labelledby="missing-page-title" data-pagefind-ignore>
+    <img
+      class="missing-page-image"
+      src={imageUrl(960)}
+      srcset={`${imageUrl(640)} 640w, ${imageUrl(960)} 960w, ${imageUrl(1600)} 1600w`}
+      sizes="100vw"
+      alt={imageAlt}
+    />
+    <div class="missing-page-panel">
+      <div class="missing-page-content">
+        <span class="missing-page-code display-font">404</span>
+        <h1 id="missing-page-title">Page not found</h1>
+        <p>This page may have moved, or the link may have a typo.</p>
+        <div class="missing-page-actions">
+          <a class="missing-page-primary" href="/find-food-now/">Find Food Now</a>
+          <a href="/search/" data-search-open>Search the site</a>
+          <a href="/">Back to home</a>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  :global(.page-not-found) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #263b44;
+  }
+
+  :global(.page-not-found > #main) {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .missing-page {
+    position: relative;
+    display: grid;
+    flex: 1 0 auto;
+    place-items: center;
+    padding: 8rem 1rem clamp(3rem, 7vw, 6rem);
+  }
+
+  .missing-page-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .missing-page::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(15 26 32 / 88%), rgb(15 26 32 / 25%) 14rem);
+    pointer-events: none;
+  }
+
+  .missing-page-panel {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 40rem);
+    border-radius: 1.25rem;
+    background: #fffaf2;
+  }
+
+  .missing-page-content {
+    padding: clamp(1.5rem, 5vw, 3.75rem);
+  }
+
+  .missing-page-code {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #523916;
+  }
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.0625rem;
+  }
+
+  .missing-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .missing-page-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #263b44;
+    text-underline-offset: 0.2em;
+  }
+
+  .missing-page-actions a:focus-visible {
+    outline: 2px solid #263b44;
+    outline-offset: 4px;
+  }
+
+  .missing-page-actions .missing-page-primary {
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: #263b44;
+    color: white;
+    text-decoration: none;
+  }
+
+  .missing-page-actions .missing-page-primary:hover {
+    background: #3c5661;
+  }
+</style>

@@ -15,14 +15,13 @@ const LINK_PROJECTION = `
 
 // Fetches the one siteSettings singleton: logo, primary navigation (with
 // each nav/dropdown link's internal page reference resolved to a slug),
-// and footer content. BaseLayout calls this once per build and passes the
-// result down to Nav.astro and Footer.astro — no other route or
-// component queries siteSettings directly.
+// footer content, and the 404 hero image.
 export async function getSiteSettings(): Promise<SiteSettingsData> {
   return sanityClient.fetch(`
     *[_id == "siteSettings"][0]{
       siteName,
       logo,
+      notFoundHeroImage,
       navigation[]{
         label,
         link{${LINK_PROJECTION}},

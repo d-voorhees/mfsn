@@ -7,7 +7,7 @@ export default defineType({
   name: 'siteSettings',
   title: 'Site Settings',
   type: 'document',
-  description: 'Global, site-wide content: logo, navigation, footer, and default SEO.',
+  description: 'Global, site-wide content: logo, navigation, footer, 404 page, and default SEO.',
   fields: [
     defineField({name: 'siteName', title: 'Site name', type: 'string', validation: (rule) => rule.required()}),
     defineField({name: 'logo', title: 'Logo', type: 'imageWithAlt', validation: (rule) => rule.required()}),
@@ -39,6 +39,12 @@ export default defineType({
         }),
         defineField({name: 'legalLinks', title: 'Legal links', type: 'array', of: [{type: 'link'}]}),
       ],
+    }),
+    defineField({
+      name: 'notFoundHeroImage',
+      title: '404 hero image',
+      type: 'imageWithAlt',
+      description: 'Choose a photo for the Page not found screen. Leave blank to use the default food distribution photo.',
     }),
     defineField({name: 'defaultSeo', title: 'Default SEO', type: 'seo'}),
   ],
