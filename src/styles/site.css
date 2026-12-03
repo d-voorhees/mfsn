@@ -2295,6 +2295,10 @@ body.search-open { overflow: hidden; }
   background: transparent;
 }
 
+.search-modal .search-close:focus-visible {
+  outline: none;
+}
+
 .search-modal {
   position: fixed;
   top: 50%;
