@@ -4,6 +4,7 @@ import { getSiteSettings } from '../lib/queries';
 import { urlFor } from '../lib/sanity';
 
 const siteSettings = await getSiteSettings();
+const copy = siteSettings.notFoundCopy;
 const configuredImage = siteSettings.notFoundHeroImage;
 const heroImage = configuredImage?.asset?._ref ? configuredImage : undefined;
 const image = heroImage ?? 'image-cb626775eb6af47a377201b9729383dbf072547e-858x859-jpg';
@@ -26,11 +27,11 @@ const imageAlt = heroImage
     <div class="missing-page-panel">
       <div class="missing-page-content">
         <span class="missing-page-code display-font">404</span>
-        <h1 id="missing-page-title">Page not found</h1>
-        <p>This page may have moved, or the link may have a typo.</p>
+        <h1 id="missing-page-title">{copy?.heading?.trim() || 'Page not found'}</h1>
+        <p>{copy?.message?.trim() || 'This page may have moved, or the link may have a typo.'}</p>
         <div class="missing-page-actions">
-          <a href="/search/" data-search-open>Search the site</a>
-          <a href="/">Back to home</a>
+          <a href="/search/" data-search-open>{copy?.searchLabel?.trim() || 'Search the site'}</a>
+          <a href="/">{copy?.homeLabel?.trim() || 'Back to home'}</a>
         </div>
       </div>
     </div>

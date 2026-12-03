@@ -46,6 +46,18 @@ export default defineType({
       type: 'imageWithAlt',
       description: 'Choose a photo for the Page not found screen. Leave blank to use the default food distribution photo.',
     }),
+    defineField({
+      name: 'notFoundCopy',
+      title: '404 page text',
+      type: 'object',
+      description: 'Leave any field blank to use the default wording.',
+      fields: [
+        defineField({name: 'heading', title: 'Heading', type: 'string'}),
+        defineField({name: 'message', title: 'Message', type: 'text', rows: 2}),
+        defineField({name: 'searchLabel', title: 'Search link label', type: 'string'}),
+        defineField({name: 'homeLabel', title: 'Home link label', type: 'string'}),
+      ],
+    }),
     defineField({name: 'defaultSeo', title: 'Default SEO', type: 'seo'}),
   ],
   preview: {

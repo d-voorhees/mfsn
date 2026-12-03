@@ -66,6 +66,12 @@ export interface SiteSettingsData {
   siteName: string
   logo: SanityImage
   notFoundHeroImage?: SanityImage
+  notFoundCopy?: {
+    heading?: string
+    message?: string
+    searchLabel?: string
+    homeLabel?: string
+  }
   navigation: NavigationItemData[]
   footer?: {
     contactPhone?: string

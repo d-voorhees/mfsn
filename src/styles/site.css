@@ -2290,6 +2290,11 @@ body.search-open { overflow: hidden; }
 .search-close:hover,
 .search-close:focus-visible { background: var(--border-light); }
 
+.search-modal .search-close {
+  border-radius: 0;
+  background: transparent;
+}
+
 .search-modal {
   position: fixed;
   top: 50%;

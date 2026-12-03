@@ -15,13 +15,14 @@ const LINK_PROJECTION = `
 
 // Fetches the one siteSettings singleton: logo, primary navigation (with
 // each nav/dropdown link's internal page reference resolved to a slug),
-// footer content, and the 404 hero image.
+// footer content, and the 404 page settings.
 export async function getSiteSettings(): Promise<SiteSettingsData> {
   return sanityClient.fetch(`
     *[_id == "siteSettings"][0]{
       siteName,
       logo,
       notFoundHeroImage,
+      notFoundCopy{heading, message, searchLabel, homeLabel},
       navigation[]{
         label,
         link{${LINK_PROJECTION}},
