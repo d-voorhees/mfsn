@@ -29,7 +29,6 @@ const imageAlt = heroImage
         <h1 id="missing-page-title">Page not found</h1>
         <p>This page may have moved, or the link may have a typo.</p>
         <div class="missing-page-actions">
-          <a class="missing-page-primary" href="/find-food-now/">Find Food Now</a>
           <a href="/search/" data-search-open>Search the site</a>
           <a href="/">Back to home</a>
         </div>
@@ -82,7 +81,7 @@ const imageAlt = heroImage
     position: relative;
     z-index: 2;
     width: min(100%, 40rem);
-    border-radius: 1.25rem;
+    border-radius: .5rem;
     background: #fffaf2;
   }
 
@@ -121,6 +120,7 @@ const imageAlt = heroImage
     align-items: center;
     min-height: 44px;
     color: #263b44;
+    text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
@@ -129,15 +129,4 @@ const imageAlt = heroImage
     outline-offset: 4px;
   }
 
-  .missing-page-actions .missing-page-primary {
-    padding: 0.55rem 1rem;
-    border-radius: 999px;
-    background: #263b44;
-    color: white;
-    text-decoration: none;
-  }
-
-  .missing-page-actions .missing-page-primary:hover {
-    background: #3c5661;
-  }
 </style>
