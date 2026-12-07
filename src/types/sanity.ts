@@ -118,6 +118,7 @@ export interface RichTextColumn {
 export interface RichTextSectionBlock {
   _type: 'richTextSection'
   _key: string
+  fullWidthImage?: SanityImage
   icon?: SanityImage
   eyebrow?: string
   heading?: string

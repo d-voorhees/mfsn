@@ -87,6 +87,7 @@ const PAGE_BUILDER_PROJECTION = `
     _type == "textImageSection" => {
       "body": ${BODY_PROJECTION},
       "actions": actions[]{..., ${RESOLVED_LINK('link')}},
+      "callout": callout{..., "action": action{..., ${RESOLVED_LINK('link')}}},
       "linkList": linkList[]{label, internalLink->{slug}, "fileUrl": file->file.asset->url, externalUrl, openInNewTab}
     },
     _type == "twoColumnImageSection" => {

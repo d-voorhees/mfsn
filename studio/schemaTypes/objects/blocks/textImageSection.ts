@@ -90,7 +90,10 @@ export default defineType({
       },
       initialValue: 'natural',
       hidden: ({parent}) => (parent as Parent)?.mediaPosition === 'none',
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule.custom((value, {parent}) =>
+          (parent as Parent)?.mediaPosition === 'none' || value ? true : 'Choose an image style.',
+        ),
     }),
     defineField({
       name: 'mediaPosition',

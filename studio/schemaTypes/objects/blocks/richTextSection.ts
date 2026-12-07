@@ -1,22 +1,24 @@
 import {defineField, defineType} from 'sanity'
 import {bodyBlock} from '../shared/bodyBlock'
 
-// For standalone narrative/policy/list content that is NOT paired with a
-// dedicated image (Vision, Steering Committee's governance blocks, Talking
-// Points, legal pages, the Data & Mapping map embed, etc). textImageSection
-// is the sibling pattern for when an image is a required part of the layout.
 export default defineType({
   name: 'richTextSection',
   title: 'Rich Text Section',
   type: 'object',
   description:
-    'Standalone narrative content: an optional icon/eyebrow/heading, followed by flowing body copy. Use for narrative, policy, or list-based prose with no dedicated image.',
+    'Standalone narrative content with an optional full-width image, icon, eyebrow, and heading above the body copy.',
   fields: [
+    defineField({
+      name: 'fullWidthImage',
+      title: 'Full-width image',
+      type: 'imageWithAlt',
+      description: 'Optional image shown above the heading and text, across the section’s content width.',
+    }),
     defineField({
       name: 'icon',
       title: 'Icon image',
       type: 'imageWithAlt',
-      description: 'Small optional icon shown above the heading.',
+      description: 'Small optional icon shown above the heading. To remove it, open the image menu and choose Clear field.',
     }),
     defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string'}),
     defineField({name: 'heading', title: 'Heading', type: 'string'}),

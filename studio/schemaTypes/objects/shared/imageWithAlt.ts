@@ -13,7 +13,11 @@ export default defineType({
       title: 'Alternative text',
       type: 'string',
       description: 'Describe what is shown, for screen readers and SEO.',
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule.custom((value, {parent}) => {
+          const image = parent as {asset?: {_ref?: string}} | undefined
+          return !image?.asset?._ref || value?.trim() ? true : 'Enter alternative text.'
+        }),
     }),
   ],
 })
