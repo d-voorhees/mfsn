@@ -12,7 +12,7 @@ export default defineType({
       name: 'fullWidthImage',
       title: 'Full-width image',
       type: 'imageWithAlt',
-      description: 'Optional image shown edge to edge across the section, above the heading and text.',
+      description: 'Optional image shown above the heading and text at 100% of the content container width.',
     }),
     defineField({
       name: 'icon',
