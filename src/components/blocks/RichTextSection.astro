@@ -33,15 +33,15 @@ const bodyWrapperClass =
 
 <section id={settings.anchorId || undefined} class={paddingClass(settings)} style={backgroundStyle(settings)}>
   <div class="container">
-    {block.fullWidthImage?.asset?._ref && (
-      <img
-        class="rich-text-full-width-image"
-        src={urlFor(block.fullWidthImage).width(1920).fit('max').auto('format').url()}
-        alt={block.fullWidthImage.alt ?? ''}
-      />
-    )}
     <div class={isNarrow ? 'row' : undefined}>
       <div class={[isNarrow ? NARROW_COLUMN_CLASS : '', settings.alignment === 'center' ? 'text-center' : ''].filter(Boolean).join(' ') || undefined}>
+        {block.fullWidthImage?.asset?._ref && (
+          <img
+            class="rich-text-full-width-image"
+            src={urlFor(block.fullWidthImage).width(1920).fit('max').auto('format').url()}
+            alt={block.fullWidthImage.alt ?? ''}
+          />
+        )}
         {isSpotlight ? (
           <div class="navigator-spotlight no-border">
             {block.icon?.asset?._ref && (
@@ -130,7 +130,7 @@ const bodyWrapperClass =
 </section>
 
 <style>
-  .container > img.rich-text-full-width-image {
+  .rich-text-full-width-image {
     display: block;
     width: 100%;
     max-width: 100%;
